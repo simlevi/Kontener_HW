@@ -1,0 +1,6 @@
+apiVersion: v2
+name: webapp
+description: Kubernetes homework Helm chart for AL8PJ7
+type: application
+version: 0.1.0
+appVersion: "2.0"

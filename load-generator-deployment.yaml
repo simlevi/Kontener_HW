@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-load-generator
+  namespace: al8pj7
+  labels:
+    app: python-load-generator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: python-load-generator
+  template:
+    metadata:
+      labels:
+        app: python-load-generator
+    spec:
+      containers:
+        - name: load-generator
+          image: simlevi/python-homework:1.0
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: APP_MODE
+              value: "load-generator"
+            - name: BACKEND_URL
+              value: "http://python-backend:8000"
+            - name: REQUEST_INTERVAL
+              value: "1"
+            - name: COMPUTE_DURATION
+              value: "5"
+            - name: CONCURRENT_REQUESTS
+              value: "3"
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"

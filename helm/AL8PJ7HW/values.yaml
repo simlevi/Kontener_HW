@@ -1,0 +1,23 @@
+namespace: al8pj7
+
+backend:
+  name: python-backend
+  image: simlevi/python-homework
+  tag: "2.0"
+  replicas: 2
+  servicePort: 8000
+  containerPort: 5000
+
+frontend:
+  name: nginx-frontend
+  image: nginx
+  tag: "1.27-alpine"
+  replicas: 2
+  servicePort: 80
+  nodePort: 30080
+
+hpa:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 50
